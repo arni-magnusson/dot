@@ -798,6 +798,7 @@
 (global-set-key [?\C-x ?\C-x] 'eval-expression       ) ; exchange-point-and-mark
 (global-set-key [?\C-x ?\C-y] 'beginning-of-buffer      )
 (global-set-key [?\C-x ?\C-z] 'indent-buffer            ) ; for terminal
+(global-set-key [?\C-x ?\M-'] 'insert-apostrophe        )
 (global-set-key [?\C-x ?\M-j] 'unfill-paragraph         )
 (global-set-key [?\C-x ?\M-m] 'toggle-latin-1-coding    )
 (global-set-key [?\C-x ?\M-o] 'insert-o-with-stroke     )
@@ -1571,6 +1572,10 @@ read or save."
     (insert (cond ((and (zerop (mod i 3))(zerop (mod i 5))) "FizzBuzz")
                   ((zerop (mod i 3)) "Fizz")
                   ((zerop (mod i 5)) "Buzz")(t (number-to-string i))) "\n")))
+(defun insert-apostrophe ()
+  "Insert curly apostrophe."
+  (interactive "*")
+  (insert #x2019))
 (defun insert-date ()
   "Insert current date as string."
   (interactive "*")
