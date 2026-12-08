@@ -4686,7 +4686,7 @@ with spaces."
   (local-set-key [f11]         'R-outline                       )
   (local-set-key [S-f11]       'hs-minor-mode                   )
   (local-set-key [C-f12]       'R-template-roxygen              )
-  (local-set-key [?\C-c C-backspace] 'ess-graphics-off          )
+  (local-set-key [?\C-c C-backspace] 'ess-clean-folder          )
   (local-set-key [M-return]  'ess-eval-region-or-function-or-paragraph-and-step)
   (local-set-key [?\C-c up]    'ess-eval-buffer-from-beg-to-here)
   (local-set-key [?\C-c down]  'ess-eval-buffer-from-here-to-end)
@@ -4705,6 +4705,15 @@ with spaces."
   (local-set-key [?\C-c ?\C- ] 'ess-switch-to-end-of-ESS)
   (local-set-key [?{]          'ess-electric-brace-open )
   (local-set-key [?}]          'ess-electric-brace-close)
+  (defun ess-clean-folder ()
+    "Clean TAF folder based on current script name."
+    (interactive)
+    (let ((folder (replace-regexp-in-string
+                   "_.*" "" (file-name-sans-extension (buffer-name))))
+          (taf-folders '("data" "method" "model" "output" "report")))
+      (if (and (file-directory-p folder)(member folder taf-folders))
+          (progn (delete-directory folder t)
+                 (message "Deleted %s folder" folder)))))
   (defun ess-clear-R-window ()
     "Run `comint-clear-window' in *R* window to clear screen."
     (interactive)
