@@ -157,6 +157,7 @@ alias ll.="ls -dl $LS_OPTIONS $LL_OPTIONS .*"
 alias lla="ls -Al $LS_OPTIONS $LL_OPTIONS"
 alias lld='ls -dl $LL_OPTIONS --time-style=+%e\ %b\ %Y\ %k:%M */ | \
 sed "s/\///g"'
+alias llg="ls -l --block-size=G $LS_OPTIONS $LL_OPTIONS"
 alias llh="ls -lh $LS_OPTIONS $LL_OPTIONS"
 alias lli='ll --time-style="+%Y-%m-%d %H:%M:%S"'
 alias llk="ls -l --block-size=K $LS_OPTIONS $LL_OPTIONS"
